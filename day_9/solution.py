@@ -6,7 +6,7 @@ from utils.SolutionResults import SolutionResults
 
 def solve_problem(is_official: bool) -> SolutionResults:
     start_time = time.time()
-    data = extract_data_from_file(1, is_official)
+    data = extract_data_from_file(9, is_official)
     rows = get_list_of_lines(data)
     print(rows)
     part_1 = 1

@@ -52,6 +52,8 @@ However, the robot's actual program is much longer. Starting at a red waypoint, 
 
 ### Solution
 
+3341
+
 ## Part Two
 
 ### Problem

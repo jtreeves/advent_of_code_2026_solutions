@@ -1,15 +1,46 @@
 import time
 from utils.extract_data_from_file import extract_data_from_file
-from utils.get_list_of_lines import get_list_of_lines
 from utils.SolutionResults import SolutionResults
+
+
+colors = {
+    'r': 1,
+    'o': 2,
+    'y': 3,
+    'g': 4,
+    'b': 5,
+    'v': 6
+}
+
+
+def calculate_distance_between_colors(first_color: str, second_color: str) -> int:
+    first_value = colors[first_color]
+    second_value = colors[second_color]
+    if second_value > first_value:
+        return second_value - first_value
+    elif second_value < first_value:
+        return second_value - first_value + 6
+    else:
+        return 6
+
+
+def traverse_route(route: str) -> int:
+    current_color = 'r'
+    current_index = 0
+    total_distance = 0
+    while current_index < len(route):
+        next_color = route[current_index]
+        distance = calculate_distance_between_colors(current_color, next_color)
+        total_distance += distance
+        current_color = next_color
+        current_index += 1
+    return total_distance
 
 
 def solve_problem(is_official: bool) -> SolutionResults:
     start_time = time.time()
-    data = extract_data_from_file(1, is_official)
-    rows = get_list_of_lines(data)
-    print(rows)
-    part_1 = 1
+    data = extract_data_from_file(2, is_official)
+    part_1 = traverse_route(data)
     part_2 = 2
     end_time = time.time()
     execution_time = end_time - start_time
