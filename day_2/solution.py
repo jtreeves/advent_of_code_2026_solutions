@@ -43,14 +43,13 @@ def maximize_route(route: str) -> int:
     color_counts: List[int] = []
     for color in colors.keys():
         color_counts.append(route.count(color))
-    color_counts = [color_counts[0], color_counts[5], color_counts[4],
-                    color_counts[3], color_counts[2], color_counts[1]]
+    first_color = color_counts.pop(0)
+    color_counts.reverse()
+    color_counts.insert(0, first_color)
     while color_counts and color_counts[-1] == 0:
         color_counts.pop()
     for count in color_counts:
-        if count > 0:
-            total_distance += count * 6
-        total_distance -= 1
+        total_distance += count * 6 - 1
     return total_distance
 
 
