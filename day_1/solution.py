@@ -21,6 +21,12 @@ def determine_most_popular_keys(values: dict[str, int]) -> List[str]:
     return result
 
 
+def determine_least_popular_keys(values: dict[str, int]) -> List[str]:
+    result: List[str] = sorted(
+        values, key=lambda k: values[k], reverse=False)[:3]
+    return result
+
+
 def multiply_keys(keys: List[str]) -> int:
     result = 1
     for key in keys:
@@ -33,10 +39,10 @@ def solve_problem(is_official: bool) -> SolutionResults:
     data = extract_data_from_file(1, is_official)
     rows = get_list_of_lines(data)
     frequencies = create_frequency_dictionary(rows)
-    keys = determine_most_popular_keys(frequencies)
-    product = multiply_keys(keys)
-    part_1 = product
-    part_2 = 2
+    popular_keys = determine_most_popular_keys(frequencies)
+    unpopular_keys = determine_least_popular_keys(frequencies)
+    part_1 = multiply_keys(popular_keys)
+    part_2 = multiply_keys(unpopular_keys)
     end_time = time.time()
     execution_time = end_time - start_time
     results = SolutionResults(1, part_1, part_2, execution_time)
