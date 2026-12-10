@@ -94,6 +94,8 @@ def find_quadratic_coefficients_from_circle_line(xc: float, yc: float, radius: f
 def find_final_hypothetical_tree(crown: Coordinate, first_point: Coordinate, second_point: Coordinate) -> Coordinate:
     xc, yc, radius, slope, intercept = find_center_radius_slope_intercept_from_circle_line(
         first_point, second_point)
+    if slope == float('inf'):
+        return (xc, 2 * yc - crown[1])
     a, b, c = find_quadratic_coefficients_from_circle_line(
         xc, yc, radius, slope, intercept)
     x1, x2 = find_solutions_to_quadratic_equation(a, b, c)
