@@ -1,11 +1,10 @@
 import time
-from typing import List
 from utils.extract_data_from_file import extract_data_from_file
 from utils.get_list_of_lines import get_list_of_lines
 from utils.SolutionResults import SolutionResults
 
 
-def create_frequency_dictionary(lines: List[str]) -> dict[str, int]:
+def create_frequency_dictionary(lines: list[str]) -> dict[str, int]:
     frequencies: dict[str, int] = {}
     for line in lines:
         if line in frequencies:
@@ -15,19 +14,19 @@ def create_frequency_dictionary(lines: List[str]) -> dict[str, int]:
     return frequencies
 
 
-def determine_most_popular_keys(values: dict[str, int]) -> List[str]:
-    result: List[str] = sorted(
+def determine_most_popular_keys(values: dict[str, int]) -> list[str]:
+    result: list[str] = sorted(
         values, key=lambda k: values[k], reverse=True)[:3]
     return result
 
 
-def determine_least_popular_keys(values: dict[str, int]) -> List[str]:
-    result: List[str] = sorted(
+def determine_least_popular_keys(values: dict[str, int]) -> list[str]:
+    result: list[str] = sorted(
         values, key=lambda k: values[k], reverse=False)[:3]
     return result
 
 
-def multiply_keys(keys: List[str]) -> int:
+def multiply_keys(keys: list[str]) -> int:
     result = 1
     for key in keys:
         result *= int(key)

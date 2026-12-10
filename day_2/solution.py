@@ -1,5 +1,4 @@
 import time
-from typing import List
 from utils.extract_data_from_file import extract_data_from_file
 from utils.SolutionResults import SolutionResults
 
@@ -40,7 +39,7 @@ def traverse_route(route: str) -> int:
 
 def maximize_route(route: str) -> int:
     total_distance = 1
-    color_counts: List[int] = []
+    color_counts: list[int] = []
     for color in colors.keys():
         color_counts.append(route.count(color))
     first_color = color_counts.pop(0)
