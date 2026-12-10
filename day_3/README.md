@@ -199,4 +199,4 @@ Analyze your map again. Allowing for rotated squares, how many squares does the 
 
 ### Solution
 
-358
+1596
