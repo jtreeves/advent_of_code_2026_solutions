@@ -44,7 +44,7 @@ def calculate_angle(vertex: Coordinate, first_point: Coordinate, second_point: C
         radians = atan(value)
         return degrees(radians)
     else:
-        return float('inf')
+        return 90
 
 
 def find_midpoint(first_point: Coordinate, second_point: Coordinate) -> Coordinate:
