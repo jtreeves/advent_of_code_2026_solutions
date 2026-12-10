@@ -104,10 +104,12 @@ def find_final_hypothetical_tree(crown: Coordinate, first_point: Coordinate, sec
     else:
         y1 = slope * x1 + intercept
         y2 = slope * x2 + intercept
-        if (x1, y1) == crown:
-            return (x2, y2)
+        point1 = (round(x1), round(y1))
+        point2 = (round(x2), round(y2))
+        if point1 == crown:
+            return point2
         else:
-            return (x1, y1)
+            return point1
 
 
 def find_trees_in_forest(forest: list[str]) -> set[Coordinate]:
